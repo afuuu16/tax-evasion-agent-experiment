@@ -1,0 +1,65 @@
+# Experiment parameters. Every system reads this file through src/common.py.
+
+[data]
+seed = [20261209, 11, 22, 33, 44]
+tahun_latih = [2021]
+tahun_validasi = [2022]
+tahun_uji = [2023]
+
+[umum]
+k_metrik = 100
+porsi_kapasitas = 0.025
+kuantil_ambang = 0.6
+
+[ml]
+grid_learning_rate = [0.05, 0.1]
+grid_max_leaf_nodes = [15, 31]
+max_iter = 300
+min_samples_leaf = 20
+if_n_estimators = 300
+
+[graf]
+backend_b4 = "neo4j"
+
+[genai]
+regulasi_backend = "snapshot"
+k_agen = "kapasitas"
+jalur_ml_berlabel = "b2"
+jalur_ml_tanpa_label = "b3"
+maks_giliran = 4
+maks_alat_graf = 8
+maks_lompatan_graf = 2
+maks_entitas_alat = 20
+tahun_graf_sebelum = 1
+maks_kutipan = 8
+temperature = 0.0
+max_tokens = 1500
+percobaan_ulang = 2
+
+[harga.azure]
+input_per_1m = 0.10
+output_per_1m = 0.50
+embedding_per_1m = 0.0
+
+[harga.qwen]
+input_per_1m = 0.0
+output_per_1m = 0.0
+embedding_per_1m = 0.0
+
+[harga.mock]
+input_per_1m = 0.0
+output_per_1m = 0.0
+embedding_per_1m = 0.0
+
+[skor]
+w_b4 = 0.5
+w_mas = 0.5
+
+[ablation]
+# Ablation, numbered as in Table IX of the paper. LangGraph only. A6 makes no LLM call.
+A1 = "supervisor"
+A2 = "profiling"
+A3 = "anomali"
+A4 = "jaringan"
+A5 = "regulasi"
+A6 = "penjelas"

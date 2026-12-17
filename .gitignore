@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+results/
+
+# Only data/DATASET.md and the generator are versioned. Seed tables are downloaded separately.
+data/*
+!data/DATASET.md
+!data/generator/
+data/generator/__pycache__/
+
+# Paper run outputs are published separately. Only the description is versioned.
+run_outputs/*
+!run_outputs/RUN_OUTPUTS.md

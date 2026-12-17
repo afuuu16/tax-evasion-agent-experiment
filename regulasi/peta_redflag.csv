@@ -1,0 +1,19 @@
+jenis_redflag,id_pasal,slug,kueri_dokumen,kunci_pasal,keterangan
+siklus_faktur,JDIH:uu-28-tahun-2007:pasal-39a,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,39a,UU KUP Pasal 39A: faktur pajak tidak berdasarkan transaksi sebenarnya
+siklus_faktur,JDIH:uu-42-tahun-2009:pasal-13,uu-42-tahun-2009,Undang-Undang 42 Tahun 2009,13,UU PPN Pasal 13: kewajiban dan isi faktur pajak
+faktur_tidak_wajar,JDIH:uu-28-tahun-2007:pasal-39a,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,39a,UU KUP Pasal 39A
+faktur_tidak_wajar,JDIH:uu-42-tahun-2009:pasal-9,uu-42-tahun-2009,Undang-Undang 42 Tahun 2009,9,UU PPN Pasal 9: pengkreditan pajak masukan
+faktur_tidak_wajar,JDIH:uu-42-tahun-2009:pasal-13,uu-42-tahun-2009,Undang-Undang 42 Tahun 2009,13,UU PPN Pasal 13
+omzet_di_bawah_jejak,JDIH:uu-28-tahun-2007:pasal-39,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,39,UU KUP Pasal 39 ayat (1) huruf d: SPT tidak benar atau tidak lengkap
+omzet_di_bawah_jejak,JDIH:uu-28-tahun-2007:pasal-13,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,13,UU KUP Pasal 13: surat ketetapan pajak kurang bayar
+laba_tidak_wajar,JDIH:uu-28-tahun-2007:pasal-39,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,39,UU KUP Pasal 39
+laba_tidak_wajar,JDIH:uu-28-tahun-2007:pasal-13,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,13,UU KUP Pasal 13
+laba_tidak_wajar,JDIH:uu-28-tahun-2007:pasal-28,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,28,UU KUP Pasal 28: pembukuan
+harga_transfer_tidak_wajar,JDIH:uu-36-tahun-2008:pasal-18,uu-36-tahun-2008,Undang-Undang 36 Tahun 2008,18,UU PPh Pasal 18 ayat (3) dan (4): koreksi kewajaran dan definisi hubungan istimewa (teks dari HTML JDIH)
+harga_transfer_tidak_wajar,JDIH:pmk-172-tahun-2023:pasal-2,pmk-172-tahun-2023,PMK 172 Tahun 2023,2,PMK 172/2023 Pasal 2: hubungan istimewa (teks dari PDF JDIH)
+hubungan_istimewa,JDIH:uu-36-tahun-2008:pasal-18,uu-36-tahun-2008,Undang-Undang 36 Tahun 2008,18,UU PPh Pasal 18 ayat (3) dan (4)
+hubungan_istimewa,JDIH:pmk-172-tahun-2023:pasal-2,pmk-172-tahun-2023,PMK 172 Tahun 2023,2,PMK 172/2023 Pasal 2
+pemecahan_usaha,JDIH:pp-55-tahun-2022:pasal-57,pp-55-tahun-2022,PP 55 Tahun 2022,57,PP 55/2022 Pasal 57: wajib pajak peredaran bruto tertentu (versi sebelum PP 20/2026; teks dari PDF JDIH)
+pemecahan_usaha,JDIH:pp-55-tahun-2022:pasal-58,pp-55-tahun-2022,PP 55 Tahun 2022,58,PP 55/2022 Pasal 58: batas peredaran bruto Rp4.8 miliar
+pemecahan_usaha,JDIH:197-pmk-03-2013:pasal-1,197-pmk-03-2013,197/PMK.03/2013,1,PMK 197/2013 Pasal 1: batasan pengusaha kecil PPN Rp4.8 miliar (teks dari HTML JDIH)
+kualitas_data,JDIH:uu-28-tahun-2007:pasal-28,uu-28-tahun-2007,Undang-Undang 28 Tahun 2007,28,UU KUP Pasal 28: pembukuan dan pencatatan

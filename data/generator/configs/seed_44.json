@@ -1,0 +1,463 @@
+{
+ "_catatan": "Generator configuration. Values tagged [T] are generator design choices, not taken from the paper or the thesis. [B4] values are derived from Chapter IV (Bab IV) of the thesis. [D] values come from the paper. Block 'mekanisme_tambahan' holds additional mechanisms (all [T] unless derived from Bab IV); 'audit.seleksi' defines audit selection from observable signals.",
+ "seed_master": 44,
+ "populasi": {
+  "n_badan_pkp": 20000,
+  "_n_badan_pkp": "[T] number of corporate VAT taxpayers (PKP)",
+  "tahun_pajak": [
+   2021,
+   2022,
+   2023
+  ],
+  "_tahun_pajak": "[T] three tax years",
+  "split": {
+   "train": [
+    2021
+   ],
+   "val": [
+    2022
+   ],
+   "test": [
+    2023
+   ]
+  },
+  "_split": "[T] chronological split: train / validation / test (paper III-F)",
+  "rasio_badan_nonpkp_per_pkp": 3.0,
+  "_rasio_badan_nonpkp_per_pkp": "[B4] Masterfile 2,587,026 taxpayers vs 387,216 corporate PKP: about 5.7 other taxpayers per corporate PKP, split evenly between non-PKP corporations (3.0) and individuals (3.0) [T]. Brings invoice-graph density close to Bab IV",
+  "op_per_badan_pkp": 3.0,
+  "_op_per_badan_pkp": "[T] reduced from the Bab IV ratio (about 5.7 other taxpayers per corporate PKP)",
+  "p_op_punya_npwp": 0.4,
+  "p_keluar_per_tahun": 0.02,
+  "p_masuk_per_tahun": 0.02,
+  "_identitas": "Identity option B: systems receive only NPWP/NIK; entity_id is used only by the generator and the evaluator"
+ },
+ "kalibrasi_bab4": {
+  "jml_pu_kuartil_juta": [
+   35.5,
+   1230.72,
+   6487.89
+  ],
+  "_jml_pu": "[B4] Table 4.5 (Q1, Q2, Q3) -> split-normal on the log scale (left-skewed: Q2/Q1 = 34.7; Q3/Q2 = 5.3)",
+  "p_jml_pu_nol": 0.02,
+  "p_jml_pu_negatif": 0.003,
+  "_p_jml_pu": "[T] Table 4.5 shows zero and negative values; their share is not reported",
+  "p_lk_tidak_lengkap": 0.25,
+  "_p_lk_tidak_lengkap": "[T] produces Q1 = 0 for GPM, NPM, DAR, ATR as in Table 4.18",
+  "gpm_lognormal": {
+   "median": 0.31,
+   "sigma": 1.21,
+   "maks": 0.95
+  },
+  "atr_lognormal": {
+   "median": 1.38,
+   "sigma": 1.19
+  },
+  "dar_lognormal": {
+   "median": 0.375,
+   "sigma": 2.195,
+   "maks": 5.0
+  },
+  "p_tanpa_utang_jika_lk_lengkap": 0.267,
+  "_rasio": "[B4] parameters chosen so that Q1/Q2/Q3 approach Table 4.18",
+  "p_fiskal_nol_jika_laba": 0.1,
+  "_p_fiskal_nol": "[T] Table 4.5: median fiscal net profit = 0",
+  "p_masa_aktif_per_pasangan": 0.3,
+  "_p_masa": "[B4] Tables 4.2/4.8: 12,174,082 rows / 2,847,242 pairs = 4.3 periods per pair",
+  "board_per_pkp": 2.21,
+  "shares_per_pkp": 0.76,
+  "kinship_per_pkp": 0.76,
+  "debt_per_pkp": 0.12,
+  "_relasi": "[B4] Table 4.8 divided by 387,216 corporate PKP",
+  "p_eksportir": 0.034,
+  "p_importir": 0.092,
+  "baris_pib_per_importir": 16.7,
+  "_pihak_ketiga": "[B4] Table 4.2: export declarations (PEB) 10,582 taxpayers / 10,582 rows; import declarations (PIB) 35,748 taxpayers / 596,035 rows; divided by 387,216",
+  "null_rate": {
+   "spt.jenis_usaha": 0.0122,
+   "spt.kd_klu_di_spt": 0.0061,
+   "relasi.stat_hbkel": 0.0008
+  },
+  "_null_rate": "[B4] Table 4.7 (6,160 and 3,074 of 505,436; 420 of 514,399)",
+  "cacat_npwp_opsiB": {
+   "faktur.pembeli_000": 0.0055,
+   "relasi_hub_istimewa.partner_bukan_angka": 0.356,
+   "relasi_hub_istimewa.partner_000": 0.106
+  },
+  "_cacat_npwp": "[B4] Table 4.6 (66,961 / 12,174,082; 31,038 and 9,214 / 87,105). Applies only to identity option B",
+  "p_dar_di_atas_1": 0.05,
+  "_p_dar_di_atas_1": "[T] limits negative equity; Table 4.18 has a very large maximum DAR",
+  "p_pemilik_op_tercatat": 0.1,
+  "_p_pemilik_op_tercatat": "[T] calibrated so that HAVE_SHARES_ON per corporate PKP approaches 0.76 (Table 4.8) after group cross-ownership",
+  "npm_campuran": {
+   "p_nol": 0.12,
+   "p_negatif": 0.15,
+   "negatif_sd": 0.08,
+   "positif_median": 0.12,
+   "positif_sigma": 1.34
+  },
+  "_npm_campuran": "[T] mixture of zero/negative/positive lognormal; calibrated so that NPM (Table 4.18 equivalent) Q1/Q2/Q3 = 0/0.01/0.07 and the commercial net profit shape of Table 4.5 (Q1 = 0, Q2 > 0)",
+  "jaringan_faktur": {
+   "p_tanpa_penjualan_faktur": 0.72,
+   "p_tanpa_pembelian_faktur": 0.5,
+   "median_pembeli_aktif": 4.2,
+   "sigma_pembeli_aktif": 1.6,
+   "sigma_bobot_pembeli": 2.2,
+   "korelasi_ukuran": 0.6,
+   "porsi_pembeli_pkp": 0.5
+  },
+  "_jaringan_faktur": "[B4]/[T] Table 4.9 (equivalent): mean in-degree 5.20, Q2 0, Q3 2; mean out-degree 3.83, Q2 0, Q3 2. Median 0 means at least 50% of corporate PKP issue no invoices; share 0.55 [T]. porsi_pembeli_pkp = 3.83/5.20 because every seller in this population is a corporate PKP [T]",
+  "ekspor_impor": {
+   "eksponen_ukuran_ekspor": 48,
+   "eksponen_ukuran_impor": 9,
+   "porsi_ekspor_omzet_loguniform": [
+    0.001,
+    1.0
+   ],
+   "porsi_impor_hpp": [
+    0.1,
+    0.85
+   ],
+   "dirichlet_alpha_pib": 0.5
+  },
+  "_ekspor_impor": "[T] exporters/importers skew toward large taxpayers (Table 4.5: median PEB 7,029 million > Q3 turnover); values are capped by turnover/COGS for consistency",
+  "p_fiskal_nol_jika_laba_kecil": 0.75,
+  "batas_laba_kecil_juta": 100,
+  "tahun_jangkar_kuartil": 2022,
+  "_tahun_jangkar_kuartil": "[B4] Table 4.5 quartiles come from tax year 2022; initial size is shifted so that this year's population meets the target"
+ },
+ "asumsi_generator": {
+  "porsi_omzet_berfaktur": {
+   "mean": 0.62,
+   "sd": 0.06
+  },
+  "tarif_ppn": 0.11,
+  "tarif_pph_badan": 0.22,
+  "_tarif": "[T] used only to compute derived columns",
+  "pertumbuhan_ukuran_sd": 0.08,
+  "p_grup": 0.3,
+  "ukuran_grup": [
+   4,
+   14
+  ],
+  "p_churn_relasi": 0.05,
+  "p_persist_pasangan_faktur": 0.8,
+  "harga_noise_sd": 0.12,
+  "harga_pembanding": "median harga transaksi tidak berelasi per sektor-jenis-tahun",
+  "_harga_pembanding": "[T] option chosen for the comparison price",
+  "jenis_transaksi": [
+   "BARANG",
+   "JASA",
+   "ROYALTI"
+  ],
+  "_porsi_omzet_berfaktur": "[B4] derived from Table 4.4: total invoice tax base 17,600 T / total turnover 66,327 T = 0.27",
+  "dirichlet_alpha_pasangan": 0.7,
+  "p_saham_silang_grup": 0.8,
+  "_p_saham_silang_grup": "[T] the group's parent owner also holds shares in subsidiaries; forms ownership cliques as in Table 4.10",
+  "bobot_beli_ke_hulu": 0.001,
+  "_bobot_beli_ke_hulu": "[T] each corporation has a supply-chain position (latent factor); sales to more upstream PKP get a small weight (non-PKP buyers are not restricted because they do not resell), so natural invoice cycles are rare as in Table 4.14 (mean ptt_circle 0.04)",
+  "porsi_transaksi_maks_omzet": 0.3,
+  "_porsi_transaksi_maks_omzet": "[T] a seller's total transaction value (transaction table) per year is capped at 30% of its turnover for consistency with the annual return",
+  "p_grup_induk_pkp": 0.25,
+  "p_pemilik_holding_tercatat": 0.6,
+  "p_jual_ke_induk": 0.6,
+  "p_faktur_antar_anggota": 0.35,
+  "_grup": "[T] Group structure: the parent is a non-PKP corporation (holding) or, in 25% of groups, a member corporate PKP. The parent holds shares in all members; the parent's individual owner holds shares in the parent (0.3) and in members (0.9), forming owner-parent-member cliques (Table 4.10). Members sell to the parent (0.6): basis of ptt_shares_00 and ptt_shares_01_de (Table 4.14)",
+  "_jual_ke_induk": "[T] group members sell to the parent and to other members (along the supply chain) regardless of their activity in the open market",
+  "p_jual_balik": 0.0,
+  "batas_balik_porsi_omzet": 0.05,
+  "_p_jual_balik": "[T] 0 in the main configuration; values > 0 only for a two-entity cycle sensitivity variant",
+  "pertumbuhan_ukuran_mean": 0.03,
+  "_pertumbuhan_ukuran_mean": "[T] mean annual growth of log size",
+  "penjualan_aset": {
+   "aktif": true,
+   "p_per_wp_tahun": 0.03,
+   "porsi_aset_dijual": [
+    0.02,
+    0.4
+   ],
+   "_catatan": "[T] invoices for the sale of fixed assets by corporate PKP (VAT due, Art. 16D VAT Law) that are not business turnover and therefore not in reported turnover. Only taxpayer-years with complete financial statements (total_aset > 0). Value = share x total_aset. Buyer: a live corporate PKP or non-PKP corporation, chosen uniformly. Moderate values, not calibrated to Bab IV (no data there). Reported profit and assets are not adjusted."
+  }
+ },
+ "skenario": {
+  "prevalensi": 0.01,
+  "_prevalensi": "[D] within 0.5%-2%; 1% chosen [T]",
+  "t1_panjang_siklus": [
+   3,
+   4
+  ],
+  "t1_p_siklus_putus": 0.3,
+  "t1_p_tanpa_pengurus_bersama": 0.3,
+  "t2_porsi_disembunyikan": [
+   0.15,
+   0.6
+  ],
+  "t2_proporsi_jejak": {
+   "OBSERVABLE": 0.55,
+   "PARTIAL": 0.3,
+   "NONE": 0.15
+  },
+  "t3_deviasi_harga": [
+   0.08,
+   0.5
+  ],
+  "t3_p_relasi_disembunyikan": 0.25,
+  "t4_ambang_kuantil": 0.6,
+  "_t4_ambang": "[T] neutral threshold = turnover quantile of the first-year population, not a regulatory figure (the paper does not state a threshold)",
+  "t4_proporsi_hubungan": {
+   "SAHAM_PENGURUS": 0.55,
+   "KELUARGA": 0.3,
+   "TIDAK_ADA": 0.15
+  },
+  "proporsi_tipologi_per_split": {
+   "train": {
+    "T1": 0.3333333333333333,
+    "T2": 0.3333333333333333,
+    "T3": 0.3333333333333333
+   },
+   "val": {
+    "T1": 0.3333333333333333,
+    "T2": 0.3333333333333333,
+    "T3": 0.3333333333333333
+   },
+   "test": {
+    "T1": 0.25,
+    "T2": 0.25,
+    "T3": 0.25,
+    "T4": 0.25
+   }
+  },
+  "_proporsi_tipologi_per_split": "[T] equal shares. T4 appears only in the test year (concept drift; paper III-F: drift scenarios inject new typologies into the test period only)",
+  "tipologi_hanya_di_test": [
+   "T4"
+  ],
+  "t2_ambang_jejak": {
+   "OBSERVABLE": 0.99,
+   "NONE": 0.01
+  },
+  "_t2_ambang_jejak": "[T] share of hidden turnover (originally recorded externally) that still leaves a trace: >= 0.99 OBSERVABLE (all), <= 0.01 NONE, otherwise PARTIAL. 1% tolerance for rounding",
+  "_t2_mekanisme": "Only turnover is hidden; profit and tax fall; COGS, expenses, assets, debt, and equity still reflect actual activity",
+  "_t3_mekanisme": "[T] shifted profit moves to the buying affiliate: the seller's turnover and profit fall, the buyer's COGS falls and its profit rises by the same amount",
+  "_t4_hubungan": "SAHAM_PENGURUS = owner/director of the original business is also shareholder and director of the split entity; KELUARGA = split entity owned by a family member (same no_kk, KINSHIP edge) with no direct link to the original business; TIDAK_ADA = nominee with no recorded link",
+  "t4_maks_entitas": 7,
+  "_t4_maks_entitas": "[T] maximum number of entities in one split group (original + split); candidates have turnover 1.5-6 times the threshold",
+  "t4_p_jauh_di_bawah_ambang": 0.3,
+  "_t4_p_jauh": "[T] difficulty variation: some scenarios split turnover to 60-85% of the threshold per entity, the rest to 85-99%"
+ },
+ "audit": {
+  "p_tandai_observable": 0.7,
+  "p_tandai_partial": 0.35,
+  "p_tandai_none": 0.02,
+  "p_tandai_negatif": 0.02,
+  "p_periksa_ditandai": 0.6,
+  "p_periksa_tidak_ditandai": 0.01,
+  "p_terungkap": 0.8,
+  "p_salah_positif": 0.0,
+  "_audit": "[T] marking by observability_level",
+  "seleksi": {
+   "porsi_kapasitas": 0.025,
+   "s2_rasio_jejak": 1.1,
+   "s3_deviasi_harga": 0.2,
+   "s4_pita_bawah_ambang": 0.8,
+   "_seleksi": "[T] audit marking from observable data (S1 invoice cycle among commonly controlled entities, S2 external trace > 1.10 x reported turnover, S3 |median related-party price deviation| >= 0.20, S4 >= 2 commonly controlled entities in the band [0.8; 1) x threshold). Weight = -ln of the signal rate per year; capacity 2.5% of taxpayer-years per year. p_tandai_* is not used when this block is present."
+  }
+ },
+ "ebupot": {
+  "_catatan": "All mechanisms and values [T]; tax rates [T-law]. Volume is NOT calibrated to Bab IV Table 4.2 (populations differ). Bab IV provides only the columns (Table 4.3), volume (Table 4.2), and NPWP defects (Table 4.6).",
+  "pph21": {
+   "_catatan": "One annual slip per (corporate PKP employer, employee). Number of unique recipients = number of employees in the annual return. Recipients: individual directors (stable per pair) plus external employees outside the entity table (stable slots across years).",
+   "p_pengurus_digaji": 0.5,
+   "porsi_beban_untuk_gaji": [
+    0.2,
+    0.5
+   ],
+   "porsi_omzet_untuk_gaji_jika_tanpa_lk": [
+    0.05,
+    0.15
+   ],
+   "gaji_dasar_tahunan_juta": 36,
+   "dirichlet_alpha": 2.0,
+   "p_penerima_eksternal_punya_npwp": 0.4,
+   "kd_objek_pajak": "21-PEGAWAI-TETAP",
+   "tahun_acuan_tarif": 2022,
+   "_tarif": "[T-law] Art. 17 Income Tax Law rates as amended by the HPP Law (tax year 2022), used for all years; PTKP TK/0 Rp54 million; occupational allowance 5% capped at Rp6 million per year. No family status, pension contribution, or other provisions.",
+   "ptkp_juta": 54,
+   "biaya_jabatan_persen": 0.05,
+   "biaya_jabatan_maks_juta": 6,
+   "lapisan_pasal17_juta": [
+    [
+     60,
+     0.05
+    ],
+    [
+     250,
+     0.15
+    ],
+    [
+     500,
+     0.25
+    ],
+    [
+     5000,
+     0.3
+    ],
+    [
+     null,
+     0.35
+    ]
+   ]
+  },
+  "pph23": {
+   "_catatan": "Slips derived from the final invoice rows, not an independent channel. The object is set by the income type [T] per row (goods/services/rent), with a sector profile [T]. Construction services and land/building rent are final tax under Art. 4(2), not Art. 23, and produce no Art. 23 slip.",
+   "tarif": {
+    "jasa_teknik_manajemen_konsultan": 0.02,
+    "jasa_lain": 0.02,
+    "sewa_harta_selain_tanah_bangunan": 0.02,
+    "royalti": 0.15
+   },
+   "p_dipotong": 0.9,
+   "profil_penyerahan_per_sektor": {
+    "Perdagangan besar": {
+     "p_jasa_atau_sewa": 0.05,
+     "komposisi_jenis": {
+      "sewa_harta_selain_tanah_bangunan": 0.5,
+      "jasa_lain": 0.5
+     }
+    },
+    "Perdagangan eceran": {
+     "p_jasa_atau_sewa": 0.03,
+     "komposisi_jenis": {
+      "sewa_harta_selain_tanah_bangunan": 0.5,
+      "jasa_lain": 0.5
+     }
+    },
+    "Industri makanan": {
+     "p_jasa_atau_sewa": 0.05,
+     "komposisi_jenis": {
+      "jasa_lain": 1.0
+     }
+    },
+    "Industri logam": {
+     "p_jasa_atau_sewa": 0.08,
+     "komposisi_jenis": {
+      "jasa_lain": 1.0
+     }
+    },
+    "Konstruksi": {
+     "p_jasa_atau_sewa": 0.9,
+     "komposisi_jenis": {
+      "jasa_konstruksi_final": 0.85,
+      "sewa_harta_selain_tanah_bangunan": 0.15
+     }
+    },
+    "Angkutan": {
+     "p_jasa_atau_sewa": 0.9,
+     "komposisi_jenis": {
+      "jasa_lain": 0.8,
+      "sewa_harta_selain_tanah_bangunan": 0.2
+     }
+    },
+    "Jasa teknologi informasi": {
+     "p_jasa_atau_sewa": 0.9,
+     "komposisi_jenis": {
+      "jasa_teknik_manajemen_konsultan": 0.6,
+      "jasa_lain": 0.3,
+      "royalti": 0.1
+     }
+    },
+    "Real estat": {
+     "p_jasa_atau_sewa": 0.9,
+     "komposisi_jenis": {
+      "sewa_tanah_bangunan_final": 0.9,
+      "jasa_lain": 0.1
+     }
+    },
+    "Jasa konsultasi": {
+     "p_jasa_atau_sewa": 0.95,
+     "komposisi_jenis": {
+      "jasa_teknik_manajemen_konsultan": 0.9,
+      "jasa_lain": 0.1
+     }
+    },
+    "Pertanian": {
+     "p_jasa_atau_sewa": 0.02,
+     "komposisi_jenis": {
+      "jasa_lain": 1.0
+     }
+    }
+   }
+  },
+  "bunga": {
+   "aktif": true,
+   "tarif": 0.15,
+   "_catatan": "[T] Art. 23 tax on interest from final DEBT relations: bunga_utang_piutang (annual interest) paid evenly over 12 periods; withholder = debtor corporation, recipient = creditor corporation. Not business income: rule C7 does not apply. No dividends are generated (jml_modal_disetor is not a dividend amount)."
+  },
+  "pph26": {
+   "_catatan": "[T] small volume; Bab IV combines Art. 23/26 so there is no separate calibration basis.",
+   "p_importir_membayar_ke_luar_negeri": 0.15,
+   "slip_per_importir": [
+    1,
+    3
+   ],
+   "porsi_terhadap_pib": [
+    0.01,
+    0.05
+   ],
+   "komposisi_jenis": {
+    "royalti": 0.5,
+    "jasa": 0.5
+   },
+   "tarif": 0.2,
+   "kode_negara": [
+    "SG",
+    "CN",
+    "JP",
+    "MY",
+    "US",
+    "KR",
+    "TH",
+    "IN",
+    "VN",
+    "DE"
+   ]
+  },
+  "cacat_npwp": {
+   "_catatan": "[B4] Table 4.6, row shares.",
+   "pph21_penerima_000": 0.00029543155104415646,
+   "pph21_penerima_bukan_angka": 0.0024426565775339908,
+   "pph23_penerima_null": 3.894540792039842e-06,
+   "pph23_penerima_000": 0.0026318244525116515,
+   "pph23_penerima_bukan_angka_domestik": 0.011855513244713648,
+   "pph23_akhiran_npwp": " "
+  }
+ },
+ "mekanisme_tambahan": {
+  "utang_dagang": {
+   "aktif": true,
+   "beta_ukuran_kreditur": 0.5,
+   "p_kreditur_jual_ke_debitur": 0.9,
+   "p_debitur_jual_ke_kreditur": 0.9
+  },
+  "transaksi_relasi": {
+   "aktif": true,
+   "p_pengurus_bersama_dagang": 0.0
+  },
+  "usaha_keluarga": {
+   "aktif": true,
+   "p_ikut_keluarga_lain": 0.45,
+   "p_pemilik_tercatat_usaha_keluarga": 0.45,
+   "p_pemilik_tercatat_lain": 0.0,
+   "p_kerabat_dagang": 1.0
+  },
+  "laba": {
+   "aktif": true,
+   "faktor_fiskal": 0.57,
+   "gamma_ukuran_npm": 0.0
+  },
+  "ekor_omzet": {
+   "aktif": true,
+   "kuantil_awal_sisi_atas": 0.8,
+   "alpha_pareto": 1.06
+  },
+  "t4_faktur_sesuai_omzet": true
+ }
+}

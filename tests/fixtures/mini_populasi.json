@@ -1,0 +1,7 @@
+{
+  "skor": {"a": 5.0, "b": 4.0, "c": 1.0},
+  "hasil": [
+    {"case_id": "a", "valid": true, "case_file": {"mas_evidence_score": 80, "mas_norm": 0.8, "status_skor": "tersedia"}},
+    {"case_id": "b", "valid": true, "case_file": {"status_skor": "tidak_tersedia"}}
+  ]
+}
